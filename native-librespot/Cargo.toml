@@ -1,0 +1,26 @@
+[package]
+name = "carspot_native"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "carspot_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+librespot-core = { git = "https://github.com/librespot-org/librespot", rev = "15e02e8", default-features = false, features = ["rustls-tls-webpki-roots"] }
+librespot-playback = { git = "https://github.com/librespot-org/librespot", rev = "15e02e8", default-features = false, features = ["rustls-tls-webpki-roots"] }
+librespot-connect = { git = "https://github.com/librespot-org/librespot", rev = "15e02e8", default-features = false, features = ["rustls-tls-webpki-roots"] }
+librespot-metadata = { git = "https://github.com/librespot-org/librespot", rev = "15e02e8", default-features = false, features = ["rustls-tls-webpki-roots"] }
+jni = "0.21"
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+zerocopy = "0.8"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = true
+panic = "abort"
